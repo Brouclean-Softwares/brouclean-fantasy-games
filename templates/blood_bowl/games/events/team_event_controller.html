@@ -81,29 +81,13 @@
                             <input name="player_id" type="hidden" value="{{ player.id }}">
                             <div class="uk-flex-inline">
                                 <select class="uk-select" style="width:200px;" name="success" aria-label="">
-                                    <option value="{{ Success::PassingCompletion.type_name() }}">
-                                        Passe précise receptionnée
-                                    </option>
 
-                                    <option value="{{ Success::ThrowingCompletion.type_name() }}">
-                                        Lancer superbe d'un coéquipier qui a attérit sur ses pieds
+                                    {% for success in Success::list(game.version) %}
+                                    <option value="{{ success.type_name() }}">
+                                        {{ success.name("fr") }}
                                     </option>
+                                    {% endfor %}
 
-                                    <option value="{{ Success::Interception.type_name() }}">
-                                        Interception
-                                    </option>
-
-                                    <option value="{{ Success::Casualty.type_name() }}">
-                                        Elimination lors d'un blocage
-                                    </option>
-
-                                    <option value="{{ Success::Touchdown.type_name() }}">
-                                        Touchdown
-                                    </option>
-
-                                    <option value="{{ Success::StarPlayerPoint.type_name() }}">
-                                        Point de Star Player additionnel
-                                    </option>
                                 </select>
                                 <button class="uk-button uk-button-primary uk-button-small uk-margin-small-left">+</button>
                             </div>
