@@ -297,7 +297,7 @@ dependencies = [
 [[package]]
 name = "blood-bowl-rs"
 version = "0.1.0"
-source = "git+https://github.com/Brouclean-Softwares/blood-bowl-rs.git#cef99563a7ff2695efa6ed38157298d644989b2e"
+source = "git+https://github.com/Brouclean-Softwares/blood-bowl-rs.git#72861a943c1dfaecbc2bb01ee11e900276132897"
 dependencies = [
  "chrono",
  "convert_case",
