@@ -1471,6 +1471,20 @@ pub async fn update_after_event(
         }
     }
 
+    if matches!(event, GameEvent::GameClosure) {
+        sqlx::query(
+            "UPDATE bb_games
+            SET closed_at = CURRENT_TIMESTAMP,
+                playing_players = NULL
+            WHERE id = $1
+            AND (created_by = $2 OR first_coach_id = $2 OR second_coach_id = $2)",
+        )
+        .bind(game.id.clone())
+        .bind(profile.id.unwrap_or(-1).clone())
+        .execute(&mut *transaction)
+        .await?;
+    }
+
     transaction.commit().await?;
 
     teams::update_values(state, profile, game.first_team.id).await?;
