@@ -47,33 +47,71 @@
                 <span class="uk-text-meta"> ({{ staff_information.price / 1000 }}k)</span>
             </dt>
             <dd>
-                <form id="buy_{{ staff_information.staff.type_name() }}_form" method="post" autocomplete="off">
-                    <input name="staff_to_buy" type="hidden" value="{{ staff_information.staff.type_name() }}">
-
+                <div class="uk-flex-inline">
                     <span>{{ team.staff_quantity(staff_information.staff) }}</span>
 
-                    {% if able_to_buy_or_buyout && team.can_buy_staff(staff_information.staff) %}
-                    <button class="uk-button uk-button-link uk-margin-left"
-                            type="button"
-                            uk-toggle="target: #modal-{{ staff_information.staff.type_name() }}">
-                        <span uk-icon="icon: cart"></span>
-                    </button>
+                    {% if able_to_buy_or_buyout %}
+                    {% if team.can_buy_staff(staff_information.staff) %}
+                    <form id="buy_{{ staff_information.staff.type_name() }}_form" method="post" autocomplete="off">
+                        <input name="staff_to_buy" type="hidden" value="{{ staff_information.staff.type_name() }}">
 
-                    <div id="modal-{{ staff_information.staff.type_name() }}" uk-modal>
-                        <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
-                            <h2 class="uk-modal-title">Achat de {{ staff_information.staff.lower_name("fr") }} en cours</h2>
-                            <p>Confirmez-vous l'achat pour {{ staff_information.price_for_team(team) / 1000 }}k ?</p>
-                            <p class="uk-text-right">
-                                <button class="uk-button uk-button-default uk-modal-close" type="button">Annuler</button>
-                                <button class="uk-button uk-button-primary"
-                                        onclick="document.getElementById('buy_{{ staff_information.staff.type_name() }}_form').submit()">
-                                    Confirmer
-                                </button>
-                            </p>
+                        <button class="uk-button uk-button-link uk-margin-left"
+                                type="button"
+                                uk-toggle="target: #modal-buy-{{ staff_information.staff.type_name() }}">
+                            <span uk-icon="icon: cart"></span>
+                        </button>
+
+                        <div id="modal-buy-{{ staff_information.staff.type_name() }}" uk-modal>
+                            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+                                <h2 class="uk-modal-title">Achat de {{ staff_information.staff.lower_name("fr") }} en
+                                    cours</h2>
+                                <p>Confirmez-vous l'achat pour {{ staff_information.price_for_team(team) / 1000 }}k
+                                    ?</p>
+                                <p class="uk-text-right">
+                                    <button class="uk-button uk-button-default uk-modal-close" type="button">Annuler
+                                    </button>
+                                    <button class="uk-button uk-button-primary"
+                                            onclick="document.getElementById('buy_{{ staff_information.staff.type_name() }}_form').submit()">
+                                        Confirmer
+                                    </button>
+                                </p>
+                            </div>
                         </div>
-                    </div>
+                    </form>
                     {% endif %}
-                </form>
+
+                    {% if team.can_remove_staff(staff_information.staff) %}
+                    <form id="remove_{{ staff_information.staff.type_name() }}_form" method="post" autocomplete="off">
+                        <input name="staff_to_remove" type="hidden" value="{{ staff_information.staff.type_name() }}">
+
+                        <button class="uk-button uk-button-link uk-margin-left"
+                                type="button"
+                                uk-toggle="target: #modal-remove-{{ staff_information.staff.type_name() }}">
+                            <span uk-icon="icon: minus-circle"></span>
+                        </button>
+
+                        <div id="modal-remove-{{ staff_information.staff.type_name() }}" uk-modal>
+                            <div class="uk-modal-dialog uk-modal-body uk-margin-auto-vertical">
+                                <h2 class="uk-modal-title">Suppression de {{ staff_information.staff.lower_name("fr") }}
+                                    en
+                                    cours</h2>
+                                <p>Vous êtes sur le point de vous séparer du staff suivant : {{
+                                    staff_information.staff.lower_name("fr") }}</p>
+                                <p>Confirmez-vous ?</p>
+                                <p class="uk-text-right">
+                                    <button class="uk-button uk-button-default uk-modal-close" type="button">Annuler
+                                    </button>
+                                    <button class="uk-button uk-button-danger"
+                                            onclick="document.getElementById('remove_{{ staff_information.staff.type_name() }}_form').submit()">
+                                        Supprimer
+                                    </button>
+                                </p>
+                            </div>
+                        </div>
+                    </form>
+                    {% endif %}
+                    {% endif %}
+                </div>
             </dd>
             {% endfor %}
         </dl>

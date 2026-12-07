@@ -295,6 +295,7 @@ pub async fn team(
 pub struct TeamForm {
     pub team_name: Option<String>,
     pub staff_to_buy: Option<Staff>,
+    pub staff_to_remove: Option<Staff>,
     pub position_to_buy: Option<Position>,
     pub player_id_to_buyout: Option<i32>,
     pub player_id_to_name_captain: Option<i32>,
@@ -332,6 +333,20 @@ pub async fn update(
     // Buy Staff
     if let (Some(profile), Some(staff_to_buy)) = (profile.clone(), form.staff_to_buy) {
         staff::buy_staff_for_team(&app_state, &profile, params.id, staff_to_buy)
+            .await
+            .or_else(|app_error| {
+                Err(app_error.log_and_redirect(Redirect::to(&format!(
+                    "./team?id={}&message={}",
+                    params.id, app_error,
+                ))))
+            })?;
+
+        return Ok(Redirect::to(&format!("./team?id={}", params.id,)));
+    }
+
+    // Remove Staff
+    if let (Some(profile), Some(staff_to_buy)) = (profile.clone(), form.staff_to_remove) {
+        staff::remove_staff_for_team(&app_state, &profile, params.id, staff_to_buy)
             .await
             .or_else(|app_error| {
                 Err(app_error.log_and_redirect(Redirect::to(&format!(

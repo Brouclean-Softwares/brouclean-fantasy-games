@@ -128,3 +128,57 @@ pub async fn buy_staff_for_team(
 
     Ok(())
 }
+
+pub async fn remove_staff_for_team(
+    state: &AppState,
+    connected_user: &User,
+    team_id: i32,
+    staff: Staff,
+) -> Result<(), AppError> {
+    tracing::debug!(
+        "remove_staff_for_team by user={:?} for team_id={} with staff={:?}",
+        connected_user,
+        team_id,
+        staff
+    );
+
+    if let Some(connected_user_id) = connected_user.id {
+        let mut team = teams::select_by_id_with_staff_and_players(state, team_id).await?;
+
+        let new_staff_quantity = team.remove_staff(&staff)?;
+
+        let team_value = team.value()?;
+        let team_current_value = team.current_value()?;
+
+        let mut transaction = state.db.begin().await?;
+
+        update_staff_for_team(
+            &mut transaction,
+            connected_user,
+            team.id,
+            staff,
+            new_staff_quantity,
+        )
+        .await?;
+
+        sqlx::query(
+            "UPDATE bb_teams
+                SET treasury = $1,
+                    value = $2,
+                    current_value = $3
+                WHERE id = $4
+                AND coach_id = $5",
+        )
+        .bind(team.treasury.clone())
+        .bind(team_value.clone() as i32)
+        .bind(team_current_value.clone() as i32)
+        .bind(team_id.clone())
+        .bind(connected_user_id.clone())
+        .execute(&mut *transaction)
+        .await?;
+
+        transaction.commit().await?;
+    }
+
+    Ok(())
+}
