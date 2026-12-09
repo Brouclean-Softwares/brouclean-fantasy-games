@@ -38,12 +38,6 @@
 
 {{ GamesByYearAndMonth::from_games_summary(other_games.clone())|escape("none") }}
 
-<script>
-    const events = new EventSource("/server_events");
-
-    events.addEventListener("bb_games_changed", () => {
-        window.location.reload();
-    });
-</script>
+{% include "server_events_page_reload_script.html" %}
 
 {% endblock %}

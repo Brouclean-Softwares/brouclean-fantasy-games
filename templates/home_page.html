@@ -59,13 +59,7 @@
     {{ CampaignSessionTable::from_campaign_sessions(rpg_scheduled_campaign_sessions.clone())|escape("none") }}
     {% endif %}
 
-    <script>
-        const events = new EventSource("/server_events");
-
-        events.addEventListener("bb_games_changed", () => {
-            window.location.reload();
-        });
-    </script>
+    {% include "server_events_page_reload_script.html" %}
 </div>
 
 {% else %}

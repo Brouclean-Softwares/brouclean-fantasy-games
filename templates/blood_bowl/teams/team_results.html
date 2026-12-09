@@ -32,11 +32,6 @@
         {% endfor %}
     </div>
 
-    <script>
-        const events = new EventSource("/server_events");
+    {% include "server_events_page_reload_script.html" %}
 
-        events.addEventListener("bb_games_changed", () => {
-            window.location.reload();
-        });
-    </script>
 </div>
