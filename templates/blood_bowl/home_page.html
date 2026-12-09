@@ -55,4 +55,12 @@
 {{ owned_competitions_block|escape("none") }}
 {% endif %}
 
+<script>
+    const events = new EventSource("/server_events");
+
+    events.addEventListener("bb_games_changed", () => {
+        window.location.reload();
+    });
+</script>
+
 {% endblock %}

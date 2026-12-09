@@ -31,4 +31,12 @@
         {{ GameCard::get(game.clone())|escape("none") }}
         {% endfor %}
     </div>
+
+    <script>
+        const events = new EventSource("/server_events");
+
+        events.addEventListener("bb_games_changed", () => {
+            window.location.reload();
+        });
+    </script>
 </div>
